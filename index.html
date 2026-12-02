@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypePoster</title>
+    <link rel="stylesheet" href="css/style.css" id="main-style">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to Main Content</a>
+
+    <header>
+        <h1>TypePoster</h1>
+    </header>
+
+    <main id="main">
+        <div class="editor-layout">
+            <section class="preview">
+                <h2>Live Preview</h2>
+                <div class="canvas-control">
+                    <label for="canvas-size">Canvas Size</label>
+                    <select id="canvas-size">
+                        <option value="4 / 3">Landscape (4:3)</option>
+                        <option value="1 / 1">Square (1:1)</option>
+                        <option value="3 / 4">Portrait (3:4)</option>
+                    </select>
+                </div>
+                <div class="preview-frame">
+                    <p id="preview-text">TypePoster</p>
+                </div>
+            </section>
+
+            <section class="editor">
+                <h2>Text Editor</h2>
+
+                <div class="control">
+                    <label for="text-input">Text</label>
+                    <textarea id="text-input" rows="3">TypePoster</textarea>
+                </div>
+
+                <div class="control">
+                    <label for="font-family">Font Family</label>
+                    <select id="font-family">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Impact">Impact</option>
+                    </select>
+                </div>
+                <div class="control">
+                    <label>Font Style</label>
+                    <div class="font-style">
+                        <input type="checkbox" id="font-bold">
+                        <label for="font-bold">Bold</label>
+                        <input type="checkbox" id="font-italic">
+                        <label for="font-italic">Italic</label>
+                    </div>
+                </div>
+
+                <div class="control">
+                    <label for="font-size">Font Size</label>
+                    <input type="range" id="font-size" min="12" max="150" value="64">
+                    <span id="font-size-value">64px</span>
+                </div>
+                <div class="control">
+                    <label for="line-height">Line Height</label>
+                    <input type="range" id="line-height" min="0.8" max="2.5" step="0.1" value="1.2">
+                    <span id="line-height-value">1.2</span>
+                </div>
+
+                <div class="control">
+                    <label for="letter-spacing">Letter Spacing</label>
+                    <input type="range" id="letter-spacing" min="-10" max="30" step="1" value="0">
+                    <span id="letter-spacing-value">0px</span>
+                </div>
+                <div class="control">
+                    <label for="text-color">Text Color</label>
+                    <div class="color-control">
+                        <input type="color" id="text-color" value="#000000">
+                        <input type="text" id="text-color-hex" value="#000000" aria-label="Text color HEX code">
+                    </div>
+                </div>
+                <div class="control">
+                    <label for="background-color">Background Color</label>
+                    <div class="color-control">
+                        <input type="color" id="background-color" value="#ffffff">
+                        <input type="text" id="background-color-hex" value="#ffffff"
+                            aria-label="Background color HEX code">
+                    </div>
+                </div>
+
+                <div class="control">
+                    <h3>Shadow</h3>
+
+                    <div>
+                        <input type="checkbox" id="shadow-enabled">
+                        <label for="shadow-enabled">Enable Shadow</label>
+                    </div>
+
+                    <div id="shadow-controls">
+                        <label for="shadow-x">Horizontal Offset</label>
+                        <input type="range" id="shadow-x" min="-30" max="30" value="4">
+                        <span id="shadow-x-value">4px</span>
+
+                        <label for="shadow-y">Vertical Offset</label>
+                        <input type="range" id="shadow-y" min="-30" max="30" value="4">
+                        <span id="shadow-y-value">4px</span>
+
+                        <label for="shadow-blur">Blur Radius</label>
+                        <input type="range" id="shadow-blur" min="0" max="30" value="4">
+                        <span id="shadow-blur-value">4px</span>
+
+                        <label for="shadow-color">Shadow Color</label>
+                        <div class="color-control">
+                            <input type="color" id="shadow-color" value="#999999">
+                            <input type="text" id="shadow-color-hex" value="#999999" aria-label="Shadow color HEX code">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control">
+                    <h3>Outline</h3>
+
+                    <div>
+                        <input type="checkbox" id="outline-enabled">
+                        <label for="outline-enabled">Enable Outline</label>
+                    </div>
+
+                    <div id="outline-controls">
+                        <label for="outline-width">Outline Width</label>
+                        <input type="range" id="outline-width" min="0.5" max="5" step="0.5" value="1">
+                        <span id="outline-width-value">1px</span>
+
+                        <label for="outline-color">Outline Color</label>
+                        <div class="color-control">
+                            <input type="color" id="outline-color" value="#000000">
+                            <input type="text" id="outline-color-hex" value="#000000"
+                                aria-label="Outline color HEX code">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control">
+                    <h3>Gradient</h3>
+
+                    <div>
+                        <input type="checkbox" id="gradient-enabled">
+                        <label for="gradient-enabled">Enable Gradient</label>
+                    </div>
+
+                    <div id="gradient-controls">
+                        <label for="gradient-start">Start Color</label>
+                        <div class="color-control">
+                            <input type="color" id="gradient-start" value="#000000">
+                            <input type="text" id="gradient-start-hex" value="#000000"
+                                aria-label="Gradient start color HEX code">
+                        </div>
+
+                        <label for="gradient-end">End Color</label>
+                        <div class="color-control">
+                            <input type="color" id="gradient-end" value="#999999">
+                            <input type="text" id="gradient-end-hex" value="#999999"
+                                aria-label="Gradient end color HEX code">
+                        </div>
+
+                        <label for="gradient-direction">Direction</label>
+                        <select id="gradient-direction">
+                            <option value="to right">Horizontal</option>
+                            <option value="to bottom">Vertical</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" id="reset-button">Reset Styles</button>
+                <button type="button" id="copy-css">Copy CSS</button>
+                <p id="copy-status" role="status"></p>
+            </section>
+        </div>
+
+        <section class="effects">
+            <h2>Text Effects</h2>
+            <div class="effects-gallery">
+                <button type="button" class="effect-card" id="effect-custom" aria-pressed="true">
+                    <span class="effect-sample">Type</span>
+                    <span class="effect-name">Custom</span>
+                </button>
+
+                <button type="button" class="effect-card" id="effect-neon" aria-pressed="false">
+                    <span class="effect-sample fx-neon">Type</span>
+                    <span class="effect-name">Neon-Haus</span>
+                </button>
+                <button type="button" class="effect-card" id="effect-liquid" aria-pressed="false">
+                    <span class="effect-sample fx-liquid">Type</span>
+                    <span class="effect-name">Aqua-Fill</span>
+                </button>
+
+                <button type="button" class="effect-card" id="effect-ember" aria-pressed="false">
+                    <span class="effect-sample fx-ember">Type</span>
+                    <span class="effect-name">Emberglow</span>
+                </button>
+
+                <button type="button" class="effect-card" id="effect-glitch" aria-pressed="false">
+                    <span class="effect-sample fx-glitch" data-text="Type">Type</span>
+                    <span class="effect-name">Glitchcore</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>TypePoster | SI 539 Final Project</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
