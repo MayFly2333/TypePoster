@@ -336,6 +336,31 @@ main {
     margin: 0.5rem 0;
 }
 
+
+
+/* -------------------------------- */
+/* Generated CSS */
+.css-output {
+    margin: 4rem 0;
+}
+
+.css-output pre {
+    background-color: #f5f5f5;
+    color: #333;
+    border: 2px solid #333;
+    padding: 1.5rem;
+    height: 20rem;
+    overflow: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.css-output code {
+    font-family: "Courier New", monospace;
+}
+
+
 /* -------------------------------- */
 /* Text Effects */
 .effects {
@@ -380,8 +405,7 @@ main {
 }
 
 /* -------------------------------- */
-/* Neon-Haus - adapted from Colorion, MIT
-   https://text-effects.colorion.co/text-effect-generator/ */
+/* Neon-Haus - adapted from Colorion,    https://text-effects.colorion.co/text-effect-generator/ */
 #effect-neon {
     background-color: #13111c;
     color: #ffffff;
@@ -425,8 +449,7 @@ main {
 
 
 /* -------------------------------- */
-/* Aqua-Fill - adapted from Colorion, MIT
-   https://text-effects.colorion.co/text-effect-generator/?effect=liquid-fill-text-animation */
+/* Aqua-Fill - adapted from Colorion,    https://text-effects.colorion.co/text-effect-generator/?effect=liquid-fill-text-animation */
 #effect-liquid {
     background-color: #101e2b;
     color: #ffffff;
@@ -462,8 +485,7 @@ main {
 }
 
 /* -------------------------------- */
-/* Emberglow - adapted from Colorion, MIT
-   https://text-effects.colorion.co/ */
+/* Emberglow - adapted from Colorion,    https://text-effects.colorion.co/ */
 #effect-ember {
     background-color: #21130f;
     color: #ffffff;
@@ -505,8 +527,7 @@ main {
 
 
 /* -------------------------------- */
-/* Glitchcore - adapted from Colorion, MIT
-   https://text-effects.colorion.co/text-effect-generator/?effect=glitch-text-effect */
+/* Glitchcore - adapted from Colorion,    https://text-effects.colorion.co/text-effect-generator/?effect=glitch-text-effect */
 #effect-glitch {
     background-color: #171717;
     color: #ffffff;
@@ -590,7 +611,121 @@ main {
     }
 }
 
+/* -------------------------------- */
+/* Limelight - adapted from Colorion,    https://text-effects.colorion.co/text-effect-generator/ */
+#effect-spotlight {
+    background-color: #151515;
+    color: #ffffff;
+}
 
+#effect-spotlight:hover {
+    background-color: #292929;
+}
+
+.fx-spotlight {
+    --ink: #ffffff;
+    background: radial-gradient(3.5ch 100% at 50% 50%,
+        var(--ink) 20%,
+        color-mix(in srgb, var(--ink) 14%, transparent) 75%
+    ) 0 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fx-spotlight 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes fx-spotlight {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: 0% 0;
+    }
+}
+
+/* -------------------------------- */
+/* Glass-Type - adapted from Colorion,    https://text-effects.colorion.co/text-effect-generator/ */
+#effect-glass {
+    background-color: #182535;
+    color: #ffffff;
+}
+
+#effect-glass:hover {
+    background-color: #293b50;
+}
+
+.fx-glass {
+    --ink: #ffffff;
+    --ink-3: #4FF8FF;
+    position: relative;
+    color: color-mix(in srgb, var(--ink) 58%, transparent);
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 52%, transparent);
+    text-shadow:
+        0 1px 0 rgba(255, 255, 255, .4),
+        0 12px 24px rgba(0, 0, 0, .3);
+    animation: fx-glass 3.4s ease-in-out infinite;
+}
+
+.fx-glass::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--ink-3);
+    opacity: .34;
+    filter: blur(3px);
+    transform: translate(4px, 5px);
+}
+
+.fx-glass::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    background: linear-gradient(115deg, transparent 22%, #fff 44%, transparent 62%) 110% 0 / 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: .55;
+    animation: fx-glass-sheen 2.7s ease-in-out infinite;
+}
+
+@keyframes fx-glass {
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes fx-glass-sheen {
+    to {
+        background-position: -110% 0;
+    }
+}
+
+/* -------------------------------- */
+/* Prisma - from Colorion, https://text-effects.colorion.co/text-effect-generator/ */
+#effect-spectrum {
+    background-color: #171322;
+    color: #ffffff;
+}
+
+#effect-spectrum:hover {
+    background-color: #2b243b;
+}
+
+.fx-spectrum b {
+    font-weight: inherit;
+    display: inline-block;
+    white-space: pre;
+    color: #ff2d78;
+    filter: hue-rotate(calc(var(--i) * 42deg));
+    animation: fx-spectrum 2.4s linear infinite;
+    animation-delay: calc(var(--i) * -.1s);
+}
+
+@keyframes fx-spectrum {
+    to {
+        filter: hue-rotate(calc(var(--i) * 42deg + 360deg));
+    }
+}
 
 
 
@@ -642,7 +777,6 @@ select:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {

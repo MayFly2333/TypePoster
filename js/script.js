@@ -6,10 +6,35 @@ const fontSizeValue = document.getElementById("font-size-value");
 
 // --------------------------------
 // Text
-textInput.addEventListener("input", function () {
+function updateText() {
     previewText.textContent = textInput.value;
     previewText.setAttribute("data-text", textInput.value);
-});
+
+    // create individual character elements for Prisma
+    if (previewText.className === "fx-spectrum") {
+        previewText.textContent = "";
+        previewText.setAttribute("aria-label", textInput.value);
+
+        const characters = Array.from(textInput.value);
+
+        for (let i = 0; i < characters.length; i++) {
+            if (characters[i] === "\n") {
+                const lineBreak = document.createElement("br");
+                previewText.appendChild(lineBreak);
+            } else {
+                const letter = document.createElement("b");
+                letter.textContent = characters[i];
+                letter.style.setProperty("--i", i);
+                letter.setAttribute("aria-hidden", "true");
+                previewText.appendChild(letter);
+            }
+        }
+    } else {
+        previewText.removeAttribute("aria-label");
+    }
+}
+
+textInput.addEventListener("input", updateText);
 
 // --------------------------------
 // text font family
@@ -75,7 +100,8 @@ const shadowColorHex = document.getElementById("shadow-color-hex");
 function updateShadow() {
     if (shadowEnabled.checked) {
         previewText.style.textShadow = shadowX.value + "px " + shadowY.value + "px " + shadowBlur.value + "px " + shadowColor.value;
-    } else {
+    } 
+    else {
         previewText.style.textShadow = "none";
     }
 }
@@ -84,7 +110,8 @@ function updateShadow() {
 shadowEnabled.addEventListener("change", function () {
     if (shadowEnabled.checked) {
         shadowControls.style.display = "block";
-    } else {
+    } 
+    else {
         shadowControls.style.display = "none";
     }
     updateShadow();
@@ -292,6 +319,7 @@ canvasSize.addEventListener("change", function () {
 });
 
 
+
 // --------------------------------
 // Text effects
 const effectCustom = document.getElementById("effect-custom");
@@ -299,8 +327,9 @@ const effectNeon = document.getElementById("effect-neon");
 const effectLiquid = document.getElementById("effect-liquid");
 const effectEmber = document.getElementById("effect-ember");
 const effectGlitch = document.getElementById("effect-glitch");
-
-
+const effectSpotlight = document.getElementById("effect-spotlight");
+const effectGlass = document.getElementById("effect-glass");
+const effectSpectrum = document.getElementById("effect-spectrum");
 
 // update selected effect
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttribute
@@ -318,6 +347,7 @@ function selectEffect(selectedEffect) {
 effectCustom.addEventListener("click", function () {
     selectEffect(effectCustom);
     previewText.className = "";
+    updateText();
 
     updateShadow();
     updateOutline();
@@ -330,6 +360,7 @@ effectCustom.addEventListener("click", function () {
 effectNeon.addEventListener("click", function () {
     selectEffect(effectNeon);
     previewText.className = "fx-neon";
+    updateText();
 
     previewText.style.color = "#ffffff";
     previewText.style.textShadow = "";
@@ -346,6 +377,7 @@ effectNeon.addEventListener("click", function () {
 effectLiquid.addEventListener("click", function () {
     selectEffect(effectLiquid);
     previewText.className = "fx-liquid";
+    updateText();
 
     previewText.style.color = "transparent";
     previewText.style.textShadow = "";
@@ -362,6 +394,7 @@ effectLiquid.addEventListener("click", function () {
 effectEmber.addEventListener("click", function () {
     selectEffect(effectEmber);
     previewText.className = "fx-ember";
+    updateText();
 
     previewText.style.color = "#ffd9a0";
     previewText.style.textShadow = "";
@@ -378,7 +411,7 @@ effectEmber.addEventListener("click", function () {
 effectGlitch.addEventListener("click", function () {
     selectEffect(effectGlitch);
     previewText.className = "fx-glitch";
-    previewText.setAttribute("data-text", textInput.value);
+    updateText();
 
     previewText.style.color = "#ffffff";
     previewText.style.textShadow = "";
@@ -391,8 +424,56 @@ effectGlitch.addEventListener("click", function () {
     backgroundColorHex.value = backgroundColor.value;
 });
 
+// Limelight effect
+effectSpotlight.addEventListener("click", function () {
+    selectEffect(effectSpotlight);
+    previewText.className = "fx-spotlight";
+    updateText();
 
+    previewText.style.color = "transparent";
+    previewText.style.textShadow = "";
+    previewText.style.webkitTextStroke = "";
+    previewText.style.backgroundImage = "";
+    previewText.style.backgroundClip = "";
 
+    previewFrame.style.backgroundColor = "#151515";
+    backgroundColor.value = "#151515";
+    backgroundColorHex.value = backgroundColor.value;
+});
+
+// Glass-Type effect
+effectGlass.addEventListener("click", function () {
+    selectEffect(effectGlass);
+    previewText.className = "fx-glass";
+    updateText();
+
+    previewText.style.color = "color-mix(in srgb, #ffffff 58%, transparent)";
+    previewText.style.textShadow = "";
+    previewText.style.webkitTextStroke = "";
+    previewText.style.backgroundImage = "none";
+    previewText.style.backgroundClip = "border-box";
+
+    previewFrame.style.backgroundColor = "#182535";
+    backgroundColor.value = "#182535";
+    backgroundColorHex.value = backgroundColor.value;
+});
+
+// Prisma effect
+effectSpectrum.addEventListener("click", function () {
+    selectEffect(effectSpectrum);
+    previewText.className = "fx-spectrum";
+    updateText();
+
+    previewText.style.color = "#ffffff";
+    previewText.style.textShadow = "";
+    previewText.style.webkitTextStroke = "";
+    previewText.style.backgroundImage = "none";
+    previewText.style.backgroundClip = "border-box";
+
+    previewFrame.style.backgroundColor = "#171322";
+    backgroundColor.value = "#171322";
+    backgroundColorHex.value = backgroundColor.value;
+});
 
 
 
@@ -410,20 +491,27 @@ resetButton.addEventListener("click", function () {
     // reset text effect
     previewText.className = "";
     selectEffect(effectCustom);
+    updateText();
 
     // canvas size
     canvasSize.value = "4 / 3";
     previewFrame.style.aspectRatio = canvasSize.value;
+
+    // reset font family
+    fontFamily.value = "Arial";
+    previewText.style.fontFamily = fontFamily.value;
 
     // reset font style
     fontBold.checked = false;
     fontItalic.checked = false;
     previewText.style.fontWeight = "normal";
     previewText.style.fontStyle = "normal";
+
     // font size
     fontSize.value = 64;
     fontSizeValue.textContent = "64px";
     previewText.style.fontSize = "64px";
+
     // spacing
     lineHeight.value = 1.2;
     lineHeightValue.textContent = "1.2";
@@ -490,7 +578,7 @@ const copyCSS = document.getElementById("copy-css");
 const copyStatus = document.getElementById("copy-status");
 
 // get preset CSS
-// https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/cssRules
+// citation: https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet/cssRules
 function getEffectCSS() {
     const effectClass = previewText.className;
     const styleSheet = document.getElementById("main-style").sheet;
@@ -581,10 +669,31 @@ function generateCSS() {
 // https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
 copyCSS.addEventListener("click", async function () {
     try {
-        await navigator.clipboard.writeText(generateCSS());
+        await navigator.clipboard.writeText(generatedCSS.textContent);
         copyStatus.textContent = "CSS copied!";
     } catch (error) {
         copyStatus.textContent = "Unable to copy CSS.";
         console.log(error);
     }
 });
+
+
+
+// --------------------------------
+// Live CSS preview
+const generatedCSS = document.getElementById("generated-css");
+
+function updateCSSOutput() {
+    try {
+        generatedCSS.textContent = generateCSS();
+    } catch (error) {
+        generatedCSS.textContent = "Unable to generate CSS.";
+        console.log(error);
+    }
+}
+
+document.querySelector("main").addEventListener("input", updateCSSOutput);
+document.querySelector("main").addEventListener("change", updateCSSOutput);
+document.querySelector("main").addEventListener("click", updateCSSOutput);
+
+window.addEventListener("load", updateCSSOutput);

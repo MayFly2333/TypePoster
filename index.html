@@ -175,12 +175,12 @@
                 </div>
 
                 <button type="button" id="reset-button">Reset Styles</button>
-                <button type="button" id="copy-css">Copy CSS</button>
-                <p id="copy-status" role="status"></p>
+
             </section>
         </div>
 
-        <section class="effects">
+        <section class="effects"> 
+            <!-- https://text-effects.colorion.co/text-effect-generator/?text=Umich -->
             <h2>Text Effects</h2>
             <div class="effects-gallery">
                 <button type="button" class="effect-card" id="effect-custom" aria-pressed="true">
@@ -192,6 +192,7 @@
                     <span class="effect-sample fx-neon">Type</span>
                     <span class="effect-name">Neon-Haus</span>
                 </button>
+
                 <button type="button" class="effect-card" id="effect-liquid" aria-pressed="false">
                     <span class="effect-sample fx-liquid">Type</span>
                     <span class="effect-name">Aqua-Fill</span>
@@ -206,7 +207,29 @@
                     <span class="effect-sample fx-glitch" data-text="Type">Type</span>
                     <span class="effect-name">Glitchcore</span>
                 </button>
+
+                <button type="button" class="effect-card" id="effect-spotlight" aria-pressed="false">
+                    <span class="effect-sample fx-spotlight">Type</span>
+                    <span class="effect-name">Limelight</span>
+                </button>
+
+                <button type="button" class="effect-card" id="effect-glass" aria-pressed="false">
+                    <span class="effect-sample fx-glass" data-text="Type">Type</span>
+                    <span class="effect-name">Glass-Type</span>
+                </button>
+
+                <button type="button" class="effect-card" id="effect-spectrum" aria-pressed="false">
+                    <span class="effect-sample fx-spectrum" aria-hidden="true"><b style="--i:0">T</b><b
+                            style="--i:1">y</b><b style="--i:2">p</b><b style="--i:3">e</b></span>
+                    <span class="effect-name">Prisma</span>
+                </button>
             </div>
+        </section>
+        <section class="css-output">
+            <h2>Generated CSS</h2>
+            <pre tabindex="0"><code id="generated-css"></code></pre>
+            <button type="button" id="copy-css">Copy CSS</button>
+            <p id="copy-status" role="status"></p>
         </section>
     </main>
 
